@@ -1,0 +1,74 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💝</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1 class="fade">For You 💝</h1>
+
+    <p class="fade delay1">
+      Some feelings don’t fade with time…
+    </p>
+
+    <button onclick="startLove()">Tap gently 💘</button>
+
+    <div id="message" class="message hidden">
+      <p id="line"></p>
+
+      <div class="final hidden" id="final">
+        <h2>I love you 💝</h2>
+        <h2>Will you be my man… and one day my husband? 💕</h2>
+
+        <!-- FINAL OPTION BUTTON -->
+        <button class="forever-btn" onclick="forever()">
+          Can you be mine forever? ♾️💍
+        </button>
+
+        <p id="answer" class="answer hidden">
+          Whatever your answer is… my heart is honest 🤍
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const textLines = [
+      "I don’t know why I’ve been thinking about you all these years.",
+      "One prayer gave me a quiet sign — that you are the one.",
+      "Even if our time was short, every moment mattered.",
+      "Every day, I feel you in my soul.",
+      "I want you here… in this life and in the next.",
+      "Not just as love — but as my partner, my forever."
+    ];
+
+    let index = 0;
+
+    function startLove() {
+      document.getElementById("message").classList.remove("hidden");
+      typeLine();
+    }
+
+    function typeLine() {
+      if (index < textLines.length) {
+        document.getElementById("line").innerText = textLines[index];
+        index++;
+        setTimeout(typeLine, 2500);
+      } else {
+        document.getElementById("final").classList.remove("hidden");
+      }
+    }
+
+    function forever() {
+      document.getElementById("answer").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
